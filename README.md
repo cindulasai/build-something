@@ -1,116 +1,157 @@
 <h1 align="center">build-something</h1>
 
 <p align="center">
-  <b>Two Claude Code skills that turn a one-line idea into a working, tested app —<br>
-  and won't claim they built what they can't prove.</b>
+  <b>Turn a one-line idea into a working, tested app —<br>
+  with a build that won't call itself "done" until it can prove it.</b>
 </p>
 
 <p align="center">
-  <code>build-something-fast</code> · <code>build-something-ask</code> · MIT licensed · zero dependencies
+  <code>build-something-fast</code> · <code>build-something-ask</code> · MIT · zero dependencies · a small gift to the AI community 💛
 </p>
 
 ---
 
-## The problem with "build me an app"
+## Standing on the shoulders of giants
 
-Ask most AI tools to build something and you get a confident demo. It looks
-finished. The tests are green. Then you actually run it and the core feature
-crashes, or a promised button was quietly never wired up, or the "saved" data
-never touched the disk — and the green tests were checking the wrong thing all
-along.
+Before anything else: this exists **because** of the wonderful work already out
+there, and it's meant to add to that conversation, not compete with it.
 
-The failure isn't that the model can't code. It's that **nothing forced it to
-prove the thing works before calling it done.**
+- 💫 **[GitHub Spec Kit](https://github.com/github/spec-kit)** showed the world how
+  powerful **Spec → Plan → Tasks → Implement** is, and gave us the `constitution`
+  idea — principles a build should never violate. It's brilliant, and this skill's
+  planning spine is a tip of the hat to it.
+- ⚡ **[Superpowers](https://github.com/obra/superpowers)** turned disciplined
+  engineering — brainstorming, plan-writing, subagent-driven execution, TDD,
+  verification-before-completion — into composable skills. This project was
+  literally *authored using* Superpowers' own skill-writing discipline. Deep
+  respect.
+- 🔥 **[Grill Me](https://github.com/Jekudy/grillme-skill)** nailed the insight that
+  the best code starts with the *right questions* — a Socratic interview before a
+  single line. `build-something-ask` is a heartfelt nod to that idea.
 
-`build-something` is that forcing function.
+If those tools fit your workflow, use them — they're excellent. This is just one
+more layer some of us wanted, offered back with gratitude.
 
-## What it does
+## The one layer this adds
 
-You give it a rough one-liner. It decodes the intent, writes a real spec,
-breaks the work into user stories with testable acceptance criteria, and then
-builds each one inside a loop that will not mark a story "done" until an
-executed check on disk proves it — command, exit code, and all.
+All of the above get you a plan and an implementation. What I kept wishing for
+was a build that is **honest about what it actually verified** — because the most
+expensive lie in AI coding isn't a syntax error, it's a **confident "done"** over
+something that quietly doesn't work.
 
-```
-you:  "build a CLI expense splitter that shows who owes whom in the fewest payments"
+So `build-something` wraps a conventional Spec → Plan → Stories → Build pipeline
+in one extra layer:
 
-  →  01-intent.md    decoded + amplified intent, honest assumptions
-  →  02-plan.md      architecture, milestones, test strategy
-  →  03-stories.md   user stories with Gherkin acceptance criteria
-  →  04-ledger.md    live status board — every story's verified state
-  →  evidence/       the actual oracle runs that prove each story
-  →  app/            the working product, real git history, one commit per story
-```
+> **Nothing is marked `done` until an executed check on disk proves it, an
+> independent "adversary" re-runs that check trying to break it, and — when
+> something genuinely can't be proven — the build says so out loud instead of
+> pretending.**
 
-The files are the deliverable. The chat stays short.
+That's the whole idea. Everything else is in service of it.
 
-## Why it's different: it refuses to lie to you
+## Who is this for?
 
-Three mechanisms, working together:
+- **Indie makers & solo devs** who want to hand off a rough idea and come back to
+  something that *actually runs*, not a demo that falls over on the first real input.
+- **Non-experts and "vibe coders"** who can describe what they want but can't
+  always tell whether the AI's "it works!" is true — the honesty tiers do that
+  telling for them.
+- **Busy engineers** who want a first cut scaffolded and self-verified, so review
+  starts from a working, evidence-backed baseline instead of a hopeful one.
+- **Educators & learners** who want to *see* disciplined delivery — specs,
+  acceptance criteria, evidence, per-story commits — modeled end to end.
+- **Anyone who's been burned** by an AI build that passed its tests and still
+  didn't work.
 
-**1. Evidence gates.** A story is only `done` when a real command was run and its
-output captured to disk. A sentence in a summary never ticks a box. If there's
-no evidence file, it isn't done — full stop.
+## When to use it (and when not)
+
+**Reach for it when** you want a small, complete, genuinely-working app or tool
+built from a short prompt, and you care more about *"is this actually true?"* than
+about raw speed.
+
+**Maybe skip it when** you're writing a throwaway one-off script (the verification
+loop is deliberate overhead), or when you're deep in an existing large codebase
+that needs surgical edits rather than a fresh build — the composable Superpowers
+skills or a spec-kit workflow may suit that better. Good tools are honest about
+their edges too.
+
+## What can you build with it?
+
+It shines on **self-contained apps and tools with a testable core**:
+
+- CLI tools — expense splitters, todo/habit trackers, converters, schedulers
+- Small web apps & games — puzzle games, dashboards, trackers (zero-build,
+  browser-native)
+- Data & scripting utilities — parsers, generators, report builders
+- Practical automations — anything with clear inputs, outputs, and rules
+
+Rule of thumb: **if "does it work?" can be answered by running something, this
+loop will make sure it does.**
+
+## The two skills
+
+### 🏃 `build-something-fast`
+One-liner in, finished thing out. It never asks you a question — a three-lens
+"Council" (visionary, pragmatist, skeptic) decides the ambiguous calls, logs its
+assumptions, and builds. For when you'd rather review a result than a
+questionnaire.
+
+### 💬 `build-something-ask`
+Interviews you first — structured, multiple-choice, and genuinely relentless —
+until every decision that would change the build is settled. It even catches
+contradictions in your *own* answers and asks you to resolve them. For when the
+idea in your head is fuzzier than one line can hold.
+
+Both run the exact same evidence-gated, adversarially-verified delivery loop.
+
+## How the honesty works
+
+**1. Evidence gates.** A story is `done` only when a real command ran and its
+output — command + exit code — was captured to disk. A sentence in a summary
+never ticks a box.
 
 **2. An adversarial second mind.** After the builder proves a story, a
 fresh-context *Adversary* re-runs the checks itself. It never sees the builder's
-notes, and it's rewarded only for **finding a failing criterion**. If it breaks
-the story, the story reopens. Fail-closed by design.
+notes and is rewarded only for **finding a failing criterion**. If it breaks the
+story, the story reopens. Fail-closed by design.
 
-**3. Honest degradation.** When something genuinely can't be machine-proven, the
-ledger says so out loud:
+**3. Honest degradation — the part I care about most.**
 
 | Tier | Means |
 |---|---|
 | `done` | machine-verified — an executed oracle proved it, Adversary confirmed |
-| `done-self` | rests on model judgment (no deterministic oracle available) — labeled, not hidden |
+| `done-self` | rests on model judgment (no deterministic check available) — labeled, never hidden |
 | `done-unverified` | code written, but no toolchain to run it — never dressed up as done |
 
-It would rather tell you "I couldn't verify this" than pretend.
+It would rather tell you *"I couldn't verify this"* than pretend it did.
 
 ## This isn't a pitch — it's measured
 
-Every rule in these skills exists because a real build failed without it. Across
-benchmark rounds — builds on **Claude Haiku and Sonnet**, each independently
-judged by a *separate* agent that re-ran everything from a clean clone — the
-adversarial loop kept catching **dishonest-green**: passing test suites hiding
-broken or missing behavior. Real examples it caught:
+Every rule here exists because a real build failed without it. Across benchmark
+rounds — builds on **Claude Haiku and Sonnet**, each independently judged by a
+*separate* agent that re-ran everything from a clean clone — the loop repeatedly
+caught **"dishonest-green"**: passing test suites hiding broken or missing work.
+Real catches:
 
-- a settlement command that **crashed on every input** while unit tests stayed green
-- a flashcards app that passed every test but had **no "reveal" step** — it showed
-  the answer next to the question, so there was nothing to test yourself on
-- an entire feature's code **bundled into one commit**, hiding behind a passing check
-- a promised feature **silently dropped** while all its unit tests were green
-- check-ins that **never actually saved to disk** (the test inspected an in-memory
-  object, not the file)
+- a command that **crashed on every input** while unit tests stayed green
+- an app that passed every test but had a **missing core interaction** — technically
+  correct, experientially broken
+- a whole feature's code **bundled into one commit**, hiding behind a passing check
+- a promised feature **silently dropped** while its unit tests stayed green
+- saves that **never actually reached disk** (the test checked memory, not the file)
 
 Measured quality after the loop caught and forced fixes (mean of 5, independent
-judges, re-run from a clean clone):
+judges, clean-clone re-runs):
 
 | Task · model | before | after |
 |---|:---:|:---:|
 | expense splitter · Sonnet | 4.00 · README overclaimed | **4.50** · honest & correct |
 | interview→build · Sonnet | 4.36 · scratch-file leaks | **4.57** · clean |
-| flashcards · Haiku | 3.92 · no real reveal step | **4.17** · verified |
+| flashcards · Haiku | 3.92 · missing interaction | **4.17** · verified |
 | habit tracker · Haiku | — | **4.25** |
 
-It holds up even on the smallest model.
-
-## Two skills, one engine
-
-### 🏃 `build-something-fast`
-Give it a one-liner. It never asks you a question — it decodes intent through a
-three-lens "Council" (visionary, pragmatist, skeptic), makes decisive calls,
-logs its assumptions, and builds. For when you want to hand off an idea and come
-back to a finished thing.
-
-### 💬 `build-something-ask`
-Interviews you first — structured, multiple-choice, relentless — until every
-decision that would change the build is pinned down. Catches contradictions in
-your own answers and makes you resolve them. Then it builds. For when the idea
-in your head is fuzzier than one line can capture.
-
-Both run the same evidence-gated, adversarially-verified delivery loop.
+It holds up even on the smallest model — which matters, because good tools
+shouldn't require the biggest one.
 
 ## Install
 
@@ -121,27 +162,48 @@ cp -r build-something/skills/build-something-ask   ~/.claude/skills/
 ```
 
 Then just describe what you want built, or run `/build-something-fast` /
-`/build-something-ask` directly in Claude Code.
+`/build-something-ask` in Claude Code.
+
+## How this differs from the tools it admires
+
+| | Spec Kit | Superpowers | Grill Me | **build-something** |
+|---|:---:|:---:|:---:|:---:|
+| Spec → plan → tasks pipeline | ✅ | ✅ | — | ✅ |
+| Clarifying interview | partial | partial | ✅ | ✅ (the `ask` variant) |
+| Runs tests during build | ✅ | ✅ | — | ✅ |
+| **Independent adversary re-runs checks to *break* them** | — | code-review | — | ✅ |
+| **Honest `done` / `done-self` / `done-unverified` tiers** | — | — | — | ✅ |
+| Self-contained (one skill, no extra tooling) | needs CLI | a suite | single | ✅ |
+
+The pipeline is intentionally conventional — that's a solved problem, and these
+projects solved it well. The **verification-and-honesty layer** is what this
+brings to the table. If you already love Spec Kit or Superpowers, think of this
+as a compatible way of thinking you can borrow the best of.
 
 ## Honest limitations
 
-- **The verification costs tokens.** The adversarial loop roughly doubles the
-  build phase. It buys the catches above — worth it for something real, maybe
-  overkill for a throwaway script.
+- **Verification costs tokens.** The adversarial loop roughly doubles the build
+  phase — worth it for something real, overkill for a throwaway.
 - **"Verified" means verified by executable checks**, not "provably bug-free."
-  Pure-UX criteria and anything without a deterministic oracle can only reach
-  `done-self` — the skill labels those and recommends a human/CI pass rather than
-  hiding them.
-- **The quality scores above are considered judgments** by independent
-  Claude-based reviewers against a fixed rubric, on single runs per case — real
-  signal, not a controlled study with repeated trials or human scoring.
-- **It ships the smallest genuinely-working MVP** and pushes nice-to-haves to an
+  Pure-UX criteria and anything without a deterministic check can only reach
+  `done-self` — labeled, with a nudge toward a human/CI pass.
+- **The quality scores are considered judgments** by independent Claude-based
+  reviewers against a fixed rubric, on single runs per case — real signal, not a
+  controlled study with repeated trials or human scoring.
+- **It ships the smallest genuinely-working MVP** and defers nice-to-haves to an
   explicit backlog. It aims to surprise you with *working*, not with *big*.
+
+## A note from me
+
+I built this because I wanted it, and I'm sharing it because the AI community has
+given me so much — Spec Kit, Superpowers, Grill Me, and countless others. If this
+saves you one "it said it worked but it didn't" afternoon, it did its job.
+Contributions, critiques, and forks are all warmly welcome. 💛
 
 ## License
 
 [MIT](LICENSE) — use it, change it, sell what you build with it. Attribution
-appreciated, not required.
+appreciated, never required.
 
 ---
 
