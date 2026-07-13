@@ -92,6 +92,16 @@ ready for more, point the same skill back at the same build — pull items off t
 backlog, add new stories, layer on features — and it picks up from the ledger
 right where it left off.
 
+**Grow an existing build with follow-ups like:**
+
+```text
+/build-something-fast add CSV export and a monthly summary to the expense splitter
+/build-something-fast add 20 more levels and a best-time leaderboard to the tile puzzle
+/build-something-fast add reminders and a dark theme to the habit tracker
+/build-something-fast add tags and a "hardest cards" review mode to the flashcards app
+/build-something-fast add a long-break cycle and a weekly report to the pomodoro timer
+```
+
 Here's why growing it *with the same skill* matters, and it's the whole point:
 **every new feature travels through the exact same evidence-gated, adversarial
 verification — and a regression sweep re-runs the entire existing suite before
