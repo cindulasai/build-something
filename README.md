@@ -64,6 +64,19 @@ It shines on **self-contained apps and tools with a testable core**:
 - Data & scripting utilities — parsers, generators, report builders
 - Practical automations — anything with clear inputs, outputs, and rules
 
+**Try pasting one of these:**
+
+```text
+build a CLI expense splitter that settles group debts in the fewest payments
+make a browser puzzle game where you slide numbered tiles back into order
+build a markdown habit tracker with daily check-ins, streaks, and a weekly summary
+create a flashcards CLI with spaced repetition and retention stats
+build a command-line pomodoro timer that logs sessions and shows daily focus stats
+make a tiny web dashboard that charts any CSV file I drop into it
+build a tool that turns a folder of photos into a printable contact-sheet PDF
+write a CLI that renames messy downloads into a clean dated, titled format
+```
+
 Rule of thumb: **if "does it work?" can be answered by running something, this
 loop will make sure it does.**
 
