@@ -182,8 +182,16 @@ as a compatible way of thinking you can borrow the best of.
 
 ## Honest limitations
 
-- **Verification costs tokens.** The adversarial loop roughly doubles the build
-  phase — worth it for something real, overkill for a throwaway.
+- **Verification costs tokens — and it's tunable, not a wall.** Because an
+  independent adversary re-checks each story, a full build does roughly two
+  verification passes instead of one, so token use runs higher than a
+  build-once-and-hope approach. You don't have to pay the full premium: run the
+  adversary only on the load-bearing stories, use a smaller/cheaper model (Haiku
+  works surprisingly well) for the adversary pass, let prompt caching absorb the
+  repeated context, and if your workflow already trims verbose command output
+  with a token-saving shell proxy, that shrinks the tool-output cost too. The
+  point isn't "spend more" — it's *spend where correctness matters*, and skip the
+  loop entirely on a genuine throwaway.
 - **"Verified" means verified by executable checks**, not "provably bug-free."
   Pure-UX criteria and anything without a deterministic check can only reach
   `done-self` — labeled, with a nudge toward a human/CI pass.
