@@ -67,15 +67,18 @@ It shines on **self-contained apps and tools with a testable core**:
 **Try pasting one of these:**
 
 ```text
-build a CLI expense splitter that settles group debts in the fewest payments
-make a browser puzzle game where you slide numbered tiles back into order
-build a markdown habit tracker with daily check-ins, streaks, and a weekly summary
-create a flashcards CLI with spaced repetition and retention stats
-build a command-line pomodoro timer that logs sessions and shows daily focus stats
-make a tiny web dashboard that charts any CSV file I drop into it
-build a tool that turns a folder of photos into a printable contact-sheet PDF
-write a CLI that renames messy downloads into a clean dated, titled format
+/build-something-fast build a CLI expense splitter that settles group debts in the fewest payments
+/build-something-fast make a browser puzzle game where you slide numbered tiles back into order
+/build-something-fast build a markdown habit tracker with daily check-ins, streaks, and a weekly summary
+/build-something-ask  create a flashcards CLI with spaced repetition and retention stats
+/build-something-fast build a command-line pomodoro timer that logs sessions and shows daily focus stats
+/build-something-ask  make a tiny web dashboard that charts any CSV file I drop into it
+/build-something-fast build a tool that turns a folder of photos into a printable contact-sheet PDF
+/build-something-fast write a CLI that renames messy downloads into a clean dated, titled format
 ```
+
+(`/build-something-fast` hands off and builds; `/build-something-ask` interviews
+you first — pick whichever fits the moment.)
 
 Rule of thumb: **if "does it work?" can be answered by running something, this
 loop will make sure it does.**
