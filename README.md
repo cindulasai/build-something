@@ -88,6 +88,27 @@ It shines on **self-contained apps and tools with a testable core**:
 Rule of thumb: **if "does it work?" can be answered by running something, this
 loop will make sure it does.**
 
+## Start small — then grow it big, the same way
+
+The MVP is a **foundation, not a ceiling.** Every build ships as a real git
+repository with one verified commit per story, a written plan, and an explicit
+**Out-of-MVP backlog** of the nice-to-haves it deliberately deferred. When you're
+ready for more, point the same skill back at the same build — pull items off the
+backlog, add new stories, layer on features — and it picks up from the ledger
+right where it left off.
+
+Here's why growing it *with the same skill* matters, and it's the whole point:
+**every new feature travels through the exact same evidence-gated, adversarial
+verification — and a regression sweep re-runs the entire existing suite before
+anything new is accepted.** Most AI builds are trustworthy at v1 and a house of
+cards by v5, because each added feature quietly risks the ones before it. Here, a
+new story can't reach `done` until its own checks pass *and* nothing already
+shipped broke. So the app grows one proven step at a time: scaling up never means
+trading away the honesty you started with.
+
+Ship a walking skeleton this afternoon; grow it into something substantial over
+the following weeks — same skill, same discipline, same receipts at every size.
+
 ## The two skills
 
 ### 🏃 `build-something-fast`
@@ -204,8 +225,12 @@ as a compatible way of thinking you can borrow the best of.
 - **The quality scores are considered judgments** by independent Claude-based
   reviewers against a fixed rubric, on single runs per case — real signal, not a
   controlled study with repeated trials or human scoring.
-- **It ships the smallest genuinely-working MVP** and defers nice-to-haves to an
-  explicit backlog. It aims to surprise you with *working*, not with *big*.
+- **Each run starts with the smallest genuinely-working MVP** and defers
+  nice-to-haves to an explicit backlog — on purpose, so v1 actually *works*
+  instead of being half-built everywhere. That's a starting point, not a ceiling:
+  you grow it big the same way, one verified story at a time (see *Start small —
+  then grow it big*). It simply refuses to fake *big* before it has *working* —
+  and then it helps you get to big, safely.
 
 ## A note from me
 
