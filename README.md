@@ -187,11 +187,17 @@ as a compatible way of thinking you can borrow the best of.
   verification passes instead of one, so token use runs higher than a
   build-once-and-hope approach. You don't have to pay the full premium: run the
   adversary only on the load-bearing stories, use a smaller/cheaper model (Haiku
-  works surprisingly well) for the adversary pass, let prompt caching absorb the
-  repeated context, and if your workflow already trims verbose command output
-  with a token-saving shell proxy, that shrinks the tool-output cost too. The
-  point isn't "spend more" — it's *spend where correctness matters*, and skip the
-  loop entirely on a genuine throwaway.
+  works surprisingly well) for the adversary pass, and let prompt caching absorb
+  the repeated context. A verification loop also re-runs a lot of commands and
+  writes a lot of narration, and two lovely community tools trim exactly that
+  surrounding overhead: **[RTK](https://github.com/rtk-ai/rtk)** compresses noisy
+  command output before it reaches the model (it reports 60–90% on common dev
+  commands), and **[caveman](https://github.com/juliusbrussee/caveman)** trims the
+  agents' own verbosity. Neither erases the core second-pass *reasoning* cost —
+  and caveman's authors are refreshingly honest that real savings are smaller
+  than the headline — but in a test-heavy loop the output savings are real and
+  they stack. The point isn't "spend more" — it's *spend where correctness
+  matters*, and skip the loop entirely on a genuine throwaway.
 - **"Verified" means verified by executable checks**, not "provably bug-free."
   Pure-UX criteria and anything without a deterministic check can only reach
   `done-self` — labeled, with a nudge toward a human/CI pass.
