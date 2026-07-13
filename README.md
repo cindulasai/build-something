@@ -230,8 +230,7 @@ as a compatible way of thinking you can borrow the best of.
 ## A note from me
 
 I built this because I wanted it, and I'm sharing it in case it helps you too.
-If it saves you from even one build that looked finished but didn't actually
-work, it did its job.
+If it helps you build something that actually works, that's enough for me.
 Contributions, critiques, and forks are all warmly welcome. 💛
 
 ## License
