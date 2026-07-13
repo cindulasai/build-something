@@ -229,9 +229,8 @@ as a compatible way of thinking you can borrow the best of.
 
 ## A note from me
 
-I built this because I wanted it, and I'm sharing it because the AI community has
-given me so much — Spec Kit, Superpowers, Grill Me, and countless others. If this
-saves you one "it said it worked but it didn't" afternoon, it did its job.
+I built this because I wanted it, and I'm sharing it in case it helps you too.
+If it saves you one "it said it worked but it didn't" afternoon, it did its job.
 Contributions, critiques, and forks are all warmly welcome. 💛
 
 ## License
