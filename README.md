@@ -241,9 +241,11 @@ part that's genuinely different.
 
 ## A note from me
 
-I built this because I wanted it, and I'm sharing it in case it helps you too.
-If it helps you build something that actually works, that's enough for me.
-Contributions, critiques, and forks are all warmly welcome. 💛
+I built this because I wanted it — and honestly, I drew so much inspiration from
+Spec Kit and Superpowers that it pushed me to make my own small contribution back.
+I'm sharing it in case it helps you too. If it helps you build something that
+actually works, that's enough for me. Contributions, critiques, and forks are all
+warmly welcome. 💛
 
 ## License
 
