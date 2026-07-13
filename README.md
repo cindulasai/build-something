@@ -13,20 +13,19 @@
 
 ## The one layer this adds
 
-Plenty of tools can turn an idea into a plan and an implementation. What I kept
-wishing for was a build that is **honest about what it actually verified** — because the most
-expensive lie in AI coding isn't a syntax error, it's a **confident "done"** over
+Lots of tools can turn an idea into a plan and then into working code. What I
+always wanted was a build that is **honest about what it actually checked** —
+because the worst bug isn't a crash, it's an AI cheerfully saying **"done!"** over
 something that quietly doesn't work.
 
-So `build-something` wraps a conventional Spec → Plan → Stories → Build pipeline
-in one extra layer:
+So `build-something` takes a normal Spec → Plan → Stories → Build flow and adds
+one thing on top:
 
-> **Nothing is marked `done` until an executed check on disk proves it, an
-> independent "adversary" re-runs that check trying to break it, and — when
-> something genuinely can't be proven — the build says so out loud instead of
-> pretending.**
+> **Nothing is marked `done` until a real test actually runs and passes, a second
+> "adversary" then re-runs that test trying to break it, and if something truly
+> can't be checked, the build says so plainly instead of pretending.**
 
-That's the whole idea. Everything else is in service of it.
+That one idea is the whole point. Everything else just supports it.
 
 ## Who is this for?
 
