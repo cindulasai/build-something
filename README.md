@@ -104,10 +104,13 @@ the following weeks — same skill, same discipline, same receipts at every size
 ## The two skills
 
 ### 🏃 `build-something-fast`
-One-liner in, finished thing out. It never asks you a question — a three-lens
-"Council" (visionary, pragmatist, skeptic) decides the ambiguous calls, logs its
-assumptions, and builds. For when you'd rather review a result than a
-questionnaire.
+One-liner in, finished thing out — **it reads your intent and amplifies it.**
+It never asks you a question. Instead it decodes what you *actually* want from a
+rough seed idea and expands it into a fuller vision — then a three-lens "Council"
+(visionary, pragmatist, skeptic) resolves every ambiguous call for you and logs
+its assumptions so nothing is hidden, and it builds. Fully intent-driven: you
+hand off an idea, it fills in the rest thoughtfully, and you review a result
+instead of answering a questionnaire.
 
 ### 💬 `build-something-ask`
 Interviews you first — structured, multiple-choice, and genuinely relentless —
