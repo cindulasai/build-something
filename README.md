@@ -183,21 +183,20 @@ cp -r build-something/skills/build-something-ask   ~/.claude/skills/
 Then just describe what you want built, or run `/build-something-fast` /
 `/build-something-ask` in Claude Code.
 
-## How this differs from the tools it admires
+## What build-something does
 
-| | Spec Kit | Superpowers | Grill Me | **build-something** |
-|---|:---:|:---:|:---:|:---:|
-| Spec → plan → tasks pipeline | ✅ | ✅ | — | ✅ |
-| Clarifying interview | partial | partial | ✅ | ✅ (the `ask` variant) |
-| Runs tests during build | ✅ | ✅ | — | ✅ |
-| **Independent adversary re-runs checks to *break* them** | — | code-review | — | ✅ |
-| **Honest `done` / `done-self` / `done-unverified` tiers** | — | — | — | ✅ |
-| Self-contained (one skill, no extra tooling) | needs CLI | a suite | single | ✅ |
+| | |
+|---|:---:|
+| Spec → plan → stories → build pipeline | ✅ |
+| Clarifying interview (the `ask` variant) | ✅ |
+| Runs real tests during the build | ✅ |
+| **Independent adversary re-runs every check, trying to break it** | ✅ |
+| **Honest `done` / `done-self` / `done-unverified` tiers** | ✅ |
+| Self-contained — one skill, no extra tooling or setup | ✅ |
 
-The pipeline is intentionally conventional — that's a solved problem, and these
-projects solved it well. The **verification-and-honesty layer** is what this
-brings to the table. If you already love Spec Kit or Superpowers, think of this
-as a compatible way of thinking you can borrow the best of.
+The first three are the well-trodden basics, done carefully. The last three — the
+independent adversary, the honesty tiers, and being fully self-contained — are the
+part that's genuinely different.
 
 ## Honest limitations
 
