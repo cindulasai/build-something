@@ -11,31 +11,10 @@
 
 ---
 
-## Standing on the shoulders of giants
-
-Before anything else: this exists **because** of the wonderful work already out
-there, and it's meant to add to that conversation, not compete with it.
-
-- 💫 **[GitHub Spec Kit](https://github.com/github/spec-kit)** showed the world how
-  powerful **Spec → Plan → Tasks → Implement** is, and gave us the `constitution`
-  idea — principles a build should never violate. It's brilliant, and this skill's
-  planning spine is a tip of the hat to it.
-- ⚡ **[Superpowers](https://github.com/obra/superpowers)** turned disciplined
-  engineering — brainstorming, plan-writing, subagent-driven execution, TDD,
-  verification-before-completion — into composable skills. This project was
-  literally *authored using* Superpowers' own skill-writing discipline. Deep
-  respect.
-- 🔥 **[Grill Me](https://github.com/Jekudy/grillme-skill)** nailed the insight that
-  the best code starts with the *right questions* — a Socratic interview before a
-  single line. `build-something-ask` is a heartfelt nod to that idea.
-
-If those tools fit your workflow, use them — they're excellent. This is just one
-more layer some of us wanted, offered back with gratitude.
-
 ## The one layer this adds
 
-All of the above get you a plan and an implementation. What I kept wishing for
-was a build that is **honest about what it actually verified** — because the most
+Plenty of tools can turn an idea into a plan and an implementation. What I kept
+wishing for was a build that is **honest about what it actually verified** — because the most
 expensive lie in AI coding isn't a syntax error, it's a **confident "done"** over
 something that quietly doesn't work.
 
