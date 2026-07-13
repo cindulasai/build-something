@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <code>build-something-fast</code> · <code>build-something-ask</code> · MIT · zero dependencies · a small gift to the AI community 💛
+  <code>build-something-fast</code> · <code>build-something-ask</code> · MIT · zero dependencies
 </p>
 
 ---
